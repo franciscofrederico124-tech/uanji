@@ -1,0 +1,11 @@
+{
+  "name": "uanji",
+  "version": "1.0.0",
+  "description": "",
+  "author": "Francisco Kachiquelete",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "nodemon app.js"
+  }
+}
