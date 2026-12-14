@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>UANJI · Angie</title>
+
+  <!-- Bootstrap local (rota /bootstrap -> node_modules/bootstrap/dist) -->
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Ícones e fonte (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- Gradiente do logo -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="uanjiGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f6bff" />
+        <stop offset="1" stop-color="#0aa3ff" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app">
+
+    <!-- ============ SIDEBAR (desktop) ============ -->
+    <aside class="sidebar d-none d-lg-flex">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 4h9v18a5 5 0 0 0 10 0V4h9v18a14 14 0 0 1-28 0z" fill="url(#uanjiGrad)" />
+        </svg>
+        <div class="brand-text">
+          <strong>UANJI</strong>
+          <span>Angie</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-nav="home"><i class="bi bi-house-fill"></i> Início</button>
+        <button class="nav-btn" data-nav="system"><i class="bi bi-pc-display"></i> System Info</button>
+        <button class="nav-btn" data-nav="settings"><i class="bi bi-gear"></i> Configurações</button>
+        <button class="nav-btn" data-nav="about"><i class="bi bi-info-circle"></i> Sobre</button>
+      </nav>
+
+      <div class="status-card">
+        <div class="status-line"><span class="dot"></span><span class="status-text">Online</span></div>
+        <small>UANJI v1.0.0</small>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div class="mobile-brand d-lg-none">
+          <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M6 4h9v18a5 5 0 0 0 10 0V4h9v18a14 14 0 0 1-28 0z" fill="url(#uanjiGrad)" />
+          </svg>
+          <strong>UANJI</strong>
+        </div>
+
+        <div class="top-actions ms-auto">
+          <button class="bell" aria-label="Notificações">
+            <i class="bi bi-bell"></i>
+            <span class="badge-count">3</span>
+          </button>
+
+          <div class="dropdown">
+            <button class="avatar-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Conta">
+              <span class="avatar">F</span>
+              <i class="bi bi-chevron-down d-none d-lg-inline"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <!-- <li><a class="dropdown-item" href="#">Perfil</a></li> -->
+              <li><button class="dropdown-item" data-nav="settings" type="button">Configurações</button></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="/logout">Sair</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ===== HOME / CHAT ===== -->
+        <section class="view active" id="view-home" data-view="home">
+          <div class="home-inner">
+
+            <div class="hero">
+              <h1>Olá! Eu sou o <span class="accent">Angie</span> <span class="wave">👋</span></h1>
+              <p>Seu agente de IA, sempre pronto para ajudar, ensinar e interagir.</p>
+            </div>
+
+            <!-- Conversa (pronta para backend) -->
+            <div class="chat-wrap">
+              <div class="chat-head">
+                <button type="button" id="newChat" class="new-chat"><i class="bi bi-plus-lg"></i> Nova conversa</button>
+              </div>
+              <div id="messages" class="messages" aria-live="polite"></div>
+            </div>
+
+            <!-- Campo de mensagem: textarea em cima, controlos em baixo -->
+            <form id="composer" class="composer" autocomplete="off">
+              <textarea id="messageInput" class="composer-input" rows="1" placeholder="Como posso ajudar hoje?" aria-label="Mensagem"></textarea>
+
+              <div class="composer-actions">
+                <span class="composer-tools"><i class="bi bi-stars spark"></i></span>
+
+                <div class="composer-right">
+                  <button type="button" id="micBtn" class="mic-btn" aria-label="Falar" aria-pressed="false">
+                    <i class="bi bi-mic-fill"></i>
+                  </button>
+                  <button type="submit" id="sendBtn" class="send-btn" aria-label="Enviar">
+                    <i class="bi bi-send"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </section>
+
+        <!-- ===== SYSTEM INFO ===== -->
+        <section class="view" id="view-system" data-view="system">
+          <div class="page">
+            <h2>System Info</h2>
+            <p class="muted">Informação do dispositivo e do navegador.</p>
+            <div id="systemList" class="info-list"></div>
+          </div>
+        </section>
+
+        <!-- ===== CONFIGURAÇÕES ===== -->
+        <section class="view" id="view-settings" data-view="settings">
+          <div class="page">
+            <h2>Configurações</h2>
+            <p class="muted">Em breve.</p>
+          </div>
+        </section>
+
+        <!-- ===== SOBRE ===== -->
+        <section class="view" id="view-about" data-view="about">
+          <div class="page">
+            <h2>Sobre</h2>
+            <p class="muted">UANJI · Angie — v1.0.0</p>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Navegação inferior (mobile/tablet) -->
+      <nav class="bottom-nav d-lg-none">
+        <button class="bn-item active" data-nav="home"><i class="bi bi-house-fill"></i><span>Início</span></button>
+        <button class="bn-item" data-nav="system"><i class="bi bi-pc-display"></i><span>System Info</span></button>
+        <button class="bn-item" data-nav="settings"><i class="bi bi-gear"></i><span>Config.</span></button>
+        <button class="bn-item" data-nav="about"><i class="bi bi-info-circle"></i><span>Sobre</span></button>
+      </nav>
+
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

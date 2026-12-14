@@ -1,0 +1,454 @@
+
+:root {
+    --blue: #0866e8;
+    --blue-dark: #0757c8;
+    --navy: #111d3b;
+    --muted: #68738f;
+    --page: #f1f3ff;
+    --border: #e3e8f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--page);
+    color: var(--navy);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #fff;
+    border-bottom: 1px solid #e8ebf5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--navy);
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--blue);
+    border-radius: 10px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: -.5px;
+}
+
+.topbar-caption {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+    line-height: 1.4;
+}
+
+/* CONTEÚDO */
+
+.login-main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+/* CARD */
+
+.login-panel {
+    width: 100%;
+    max-width: 450px;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(30, 48, 91, .07);
+}
+
+/* CABEÇALHO DO CARD */
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #16bd75;
+}
+
+.panel-heading {
+    margin-bottom: 32px;
+}
+
+.panel-heading h1 {
+    margin: 17px 0 10px;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.panel-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.form-label {
+    display: block;
+    margin-bottom: 11px;
+    color: #263452;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-input {
+    display: block;
+    width: 100%;
+    height: 56px;
+    padding: 0 17px !important;
+    border: 1px solid #dce3ef !important;
+    border-radius: 11px !important;
+    background: #fff !important;
+    color: var(--navy);
+    font-size: 14px;
+    box-shadow: none !important;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.login-input::placeholder {
+    color: #a0a9bb;
+    opacity: 1;
+}
+
+.login-input:hover {
+    border-color: #b9c8df !important;
+}
+
+.login-input:focus {
+    border-color: var(--blue) !important;
+    box-shadow: 0 0 0 3px rgba(8, 102, 232, .09) !important;
+    outline: none !important;
+}
+
+/* ESPAÇAMENTO ENTRE CAMPOS */
+
+.login-panel form .mb-3 {
+    margin-bottom: 25px !important;
+}
+
+.login-panel form .mb-4 {
+    margin-bottom: 27px !important;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .login-input {
+    padding-right: 50px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* BOTÃO */
+
+.submit-button {
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 27px;
+    background: var(--blue);
+    border: none;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background .2s, transform .2s;
+}
+
+.submit-button:hover {
+    background: var(--blue-dark);
+}
+
+.submit-button:active {
+    transform: scale(.99);
+}
+
+.submit-button:disabled {
+    opacity: .8;
+    cursor: wait;
+}
+
+.submit-button .spinner-border {
+    width: 17px;
+    height: 17px;
+}
+
+/* FEEDBACK */
+
+.feedback-message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* RODAPÉ DO CARD */
+
+.panel-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 29px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.secure-icon {
+    color: #16a66b;
+    font-weight: bold;
+}
+
+/* RODAPÉ DA PÁGINA */
+
+.page-footer {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 22px;
+    color: #7c87a0;
+    font-size: 11px;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 0 5%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575px) {
+    body {
+        background: #f5f7ff;
+    }
+
+    .topbar {
+        min-height: 66px;
+        padding: 0 16px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .topbar-caption {
+        display: block;
+        max-width: 145px;
+        flex-shrink: 1;
+        font-size: 10px;
+        line-height: 1.35;
+        text-align: right;
+    }
+
+    .login-main {
+        justify-content: center;
+        padding: 28px 15px;
+    }
+
+    .login-panel {
+        width: 100%;
+        max-width: 450px;
+        padding: 48px 36px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(30, 48, 91, .06);
+    }
+
+    .panel-heading {
+        margin-bottom: 32px;
+    }
+
+    .panel-heading h1 {
+        margin-top: 15px;
+        font-size: 27px;
+        letter-spacing: -.7px;
+    }
+
+    .panel-heading p {
+        font-size: 13px;
+    }
+
+    .login-panel form .mb-3 {
+        margin-bottom: 27px !important;
+    }
+
+    .login-panel form .mb-4 {
+        margin-bottom: 29px !important;
+    }
+
+    .form-label {
+        margin-bottom: 12px;
+    }
+
+    .login-input {
+        height: 56px;
+    }
+
+    .submit-button {
+        min-height: 56px;
+        margin-top: 29px;
+    }
+
+    .panel-footer {
+        margin-top: 27px;
+        font-size: 11px;
+    }
+
+    .page-footer {
+        font-size: 10px;
+    }
+}
+
+/* TELEMÓVEIS PEQUENOS */
+
+@media (max-width: 360px) {
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .topbar-caption {
+        max-width: 125px;
+        font-size: 9px;
+    }
+
+    .login-main {
+        padding: 20px 10px;
+    }
+
+    .login-panel {
+        padding: 38px 25px;
+    }
+
+    .panel-heading h1 {
+        font-size: 25px;
+    }
+
+    .page-footer {
+        font-size: 9px;
+    }
+}
+
+/* ECRÃS COM POUCA ALTURA */
+
+@media (max-height: 650px) {
+    .login-main {
+        justify-content: flex-start;
+    }
+
+    .login-panel {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}

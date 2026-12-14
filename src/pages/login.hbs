@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar · UANJI</title>
+
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/login.css">
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+<body>
+
+<div class="login-page">
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <span class="brand-mark">U</span>
+            <span class="brand-name">UANJI</span>
+        </a>
+
+        <span class="topbar-caption">Angie · Assistente inteligente</span>
+    </header>
+
+    <main class="container login-main">
+        <section class="login-panel">
+
+            <div class="panel-heading">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    Acesso ao sistema
+                </span>
+
+                <h1>Bem-vindo de volta.</h1>
+                <p>Inicia sessão para continuares a utilizar o Angie.</p>
+            </div>
+
+            <form id="loginForm" action="/login" method="POST">
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        Nome de utilizador
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control login-input"
+                        id="username"
+                        name="username"
+                        placeholder="O teu nome de utilizador"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        Palavra-passe
+                    </label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            class="form-control login-input"
+                            id="password"
+                            name="password"
+                            placeholder="Introduz a tua palavra-passe"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Mostrar palavra-passe"
+                        >
+                            <span id="passwordIcon">◉</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback do servidor -->
+                {{#if error}}
+                    <div class="alert alert-danger feedback-message" role="alert">
+                        {{error}}
+                    </div>
+                {{/if}}
+
+                {{#if success}}
+                    <div class="alert alert-success feedback-message" role="status">
+                        {{success}}
+                    </div>
+                {{/if}}
+
+                <!-- Feedback do frontend -->
+                <div
+                    id="feedback"
+                    class="feedback-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="btn btn-primary submit-button w-100"
+                >
+                    <span id="buttonText">Entrar</span>
+
+                    <span
+                        id="loadingSpinner"
+                        class="spinner-border spinner-border-sm d-none"
+                        aria-hidden="true"
+                    ></span>
+                </button>
+
+            </form>
+
+            <div class="panel-footer">
+                <span class="secure-icon">✓</span>
+                A tua sessão é protegida.
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>UANJI · Angie</span>
+            <span>Inteligência que ganha forma.</span>
+        </footer>
+    </main>
+
+</div>
+
+</body>
+</html>
