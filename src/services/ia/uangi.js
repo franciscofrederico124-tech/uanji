@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import { Groq } from "groq-sdk";
 
@@ -127,10 +128,16 @@ function cleanAnswer(content = "") {
 function parseAIResponse(content = "") {
   const cleaned = cleanAnswer(content);
 
+  console.log("\n[UANJI] Resposta original da IA:");
+  console.log(content);
+
+  console.log("\n[UANJI] Resposta após limpeza:");
+  console.log(cleaned);
+
   try {
     const parsed = JSON.parse(cleaned);
 
-    return {
+    const result = {
       response: typeof parsed.response === "string" ? parsed.response : "",
       commands:
         parsed.commands &&
@@ -139,9 +146,15 @@ function parseAIResponse(content = "") {
           ? parsed.commands
           : {},
     };
+
+    console.log("\n[UANJI] JSON interpretado:");
+    console.dir(result, { depth: null, colors: true });
+
+    return result;
+
   } catch (err) {
     console.error(
-      "[UANJI] Não foi possível interpretar o JSON da IA:",
+      "[UANJI] Erro ao interpretar JSON:",
       err.message,
     );
 
@@ -154,15 +167,28 @@ function parseAIResponse(content = "") {
 
 // Controlador principal
 export default async function uanji(req, res) {
+  const requestId = Date.now().toString(36);
   const question = req.body?.question?.toString().trim();
+
+  console.log("\n========================================");
+  console.log(`[UANJI] Novo pedido: ${requestId}`);
+  console.log("========================================");
 
   // Validar pergunta
   if (!question) {
+    console.warn("[UANJI] Pedido rejeitado: pergunta vazia.");
+
     return res.status(400).json({
       response: "O campo 'question' é obrigatório.",
       commands: {},
     });
   }
+
+  console.log("\n[UANJI] Pergunta recebida:");
+  console.log(question);
+
+  console.log("\n[UANJI] Modelo utilizado:", model);
+  console.log("[UANJI] A enviar pedido à Groq...");
 
   try {
     // Solicitar resposta à Groq
@@ -187,6 +213,9 @@ export default async function uanji(req, res) {
       },
     });
 
+    console.log("\n[UANJI] Resposta recebida da Groq.");
+    console.log("[UANJI] Tokens utilizados:", completion.usage);
+
     // Extrair resposta original
     const raw = completion.choices[0]?.message?.content || "";
 
@@ -195,6 +224,8 @@ export default async function uanji(req, res) {
 
     // Verificar resposta
     if (!result.response && Object.keys(result.commands).length === 0) {
+      console.warn("[UANJI] Resposta vazia.");
+
       return res.status(502).json({
         response: "A Angie não conseguiu gerar uma resposta.",
         commands: {},
@@ -202,17 +233,28 @@ export default async function uanji(req, res) {
     }
 
     // Imprimir comandos no terminal
-    if (Object.keys(result.commands).length > 0) {
-      console.log("[UANJI COMMANDS]", result.commands);
-    }
+    console.log("\n[UANJI] Comandos recebidos:");
+    console.dir(result.commands, { depth: null, colors: true });
 
-    // Enviar resposta ao frontend
-    return res.json({
+    // Preparar resposta para o frontend
+    const payload = {
       response: result.response,
       commands: result.commands,
-    });
+    };
+
+    console.log("\n[UANJI] Resposta enviada ao frontend:");
+    console.dir(payload, { depth: null, colors: true });
+
+    // Enviar resposta
+    return res.json(payload);
+
   } catch (err) {
-    console.error("[UANJI ERROR]", err);
+    console.error("\n[UANJI ERROR]");
+    console.error("Pedido:", requestId);
+    console.error("Mensagem:", err.message);
+    console.error("Código:", err.code);
+    console.error("Status:", err.status);
+    console.error("Tipo:", err.type);
 
     return res.status(err?.status || 500).json({
       response: "Ocorreu um erro ao processar a mensagem.",
